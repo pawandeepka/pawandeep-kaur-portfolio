@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pawandeep Kaur — Senior Mobile Engineer · React Native &amp; Native Android</title>
+<meta name="description" content="Senior mobile engineer, 11+ years. React Native, native Android (Java/Kotlin), and device-layer work — BLE, NFC, beacons, Unity. Currently on Skill India Digital (NSDC)." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0A0E1A; --bg-2:#0E1424; --surface:#141B2E; --surface-2:#1A2238;
+    --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+    --violet:#7C6CF6; --violet-bright:#9A8CFF; --amber:#F2B45C;
+    --text:#EAECF5; --dim:#98A0B8; --faint:#5E6884;
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+    --display:'Space Grotesk',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--sans);
+    line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(124,108,246,.35)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(10,14,26,.72);border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .brand{font-family:var(--mono);font-size:14px;letter-spacing:.02em;color:var(--text);font-weight:500}
+  .brand b{color:var(--violet-bright)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-family:var(--mono);font-size:12.5px;color:var(--dim);letter-spacing:.03em;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{border:1px solid var(--line-2);border-radius:7px;padding:7px 14px !important;color:var(--text) !important}
+  .nav-cta:hover{border-color:var(--violet);background:rgba(124,108,246,.12)}
+  @media(max-width:720px){.nav-links a:not(.nav-cta){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:88px 0 96px;overflow:hidden}
+  .grid-bg{position:absolute;inset:0;z-index:0;opacity:.5;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 80% 60% at 30% 0%,#000 0%,transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 30% 0%,#000 0%,transparent 70%);}
+  .glow{position:absolute;z-index:0;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(124,108,246,.22),transparent 62%);
+    top:-140px;right:-80px;filter:blur(8px);pointer-events:none}
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  @media(max-width:900px){.hero-in{grid-template-columns:1fr;gap:48px}.hero{padding:60px 0 72px}}
+
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet-bright);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--violet)}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(2.3rem,5.4vw,3.7rem);line-height:1.05;letter-spacing:-.02em;margin:22px 0 0}
+  h1 .accent{color:var(--violet-bright)}
+  .sub{color:var(--dim);font-size:1.06rem;margin-top:22px;max-width:34em}
+  .cta-row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:13px;letter-spacing:.02em;padding:12px 20px;border-radius:9px;transition:all .2s;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:9px}
+  .btn-primary{background:var(--violet);color:#fff;box-shadow:0 6px 24px -8px rgba(124,108,246,.7)}
+  .btn-primary:hover{background:var(--violet-bright);transform:translateY(-2px)}
+  .btn-ghost{border-color:var(--line-2);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--violet);background:rgba(124,108,246,.1);transform:translateY(-2px)}
+
+  .hero-stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+  .hstat .n{font-family:var(--display);font-size:1.7rem;font-weight:600;color:var(--text)}
+  .hstat .l{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+
+  /* ---------- device signature ---------- */
+  .device-stage{position:relative;display:flex;justify-content:center}
+  .device{
+    position:relative;width:270px;background:#0C1120;
+    border:1px solid var(--line-2);border-radius:34px;padding:14px;
+    box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(124,108,246,.1);
+  }
+  .device::before{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);width:96px;height:20px;background:#0C1120;border:1px solid var(--line);border-radius:0 0 14px 14px;z-index:3}
+  .screen{background:linear-gradient(180deg,#0F1626,#0B1120);border-radius:22px;padding:34px 14px 16px;min-height:480px;overflow:hidden;position:relative}
+  .shell-bar{display:flex;align-items:center;justify-content:space-between;padding:0 4px 12px}
+  .shell-bar .dot{font-family:var(--mono);font-size:10px;color:var(--faint)}
+  .shell-tag{font-family:var(--mono);font-size:9.5px;color:var(--violet-bright);border:1px solid rgba(124,108,246,.35);padding:2px 7px;border-radius:20px}
+  .mod{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:10px;
+    opacity:0;transform:translateY(14px);position:relative;
+  }
+  .mod .top{display:flex;align-items:center;justify-content:space-between}
+  .mod .name{font-family:var(--mono);font-size:12px;color:var(--text);font-weight:500}
+  .mod .fed{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:var(--faint);border:1px solid var(--line);padding:2px 6px;border-radius:5px}
+  .mod .bar{height:5px;border-radius:3px;margin-top:9px;background:linear-gradient(90deg,var(--tint,var(--violet)),transparent)}
+  .mod .bar.short{width:55%}.mod .bar.mid{width:72%}
+  .mod:nth-child(2){--tint:#7C6CF6}.mod:nth-child(3){--tint:#4CC9E6}
+  .mod:nth-child(4){--tint:#F2B45C}.mod:nth-child(5){--tint:#7CD992}
+  .assemble .mod{animation:assemble .55s cubic-bezier(.2,.7,.3,1) forwards}
+  .assemble .mod:nth-child(2){animation-delay:.15s}
+  .assemble .mod:nth-child(3){animation-delay:.30s}
+  .assemble .mod:nth-child(4){animation-delay:.45s}
+  .assemble .mod:nth-child(5){animation-delay:.60s}
+  @keyframes assemble{to{opacity:1;transform:translateY(0)}}
+  .device-cap{font-family:var(--mono);font-size:11px;color:var(--faint);text-align:center;margin-top:18px;letter-spacing:.02em}
+  .device-cap b{color:var(--dim);font-weight:500}
+
+  /* ---------- section frame ---------- */
+  section{position:relative;padding:92px 0}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:44px;flex-wrap:wrap}
+  .sec-num{font-family:var(--mono);font-size:12.5px;color:var(--violet);letter-spacing:.05em}
+  .sec-title{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.01em}
+  .sec-note{font-family:var(--mono);font-size:12px;color:var(--faint);margin-left:auto}
+  .divider{height:1px;background:var(--line)}
+
+  /* ---------- work / case studies ---------- */
+  .case{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--bg-2),var(--bg));overflow:hidden;margin-bottom:22px;transition:border-color .25s,transform .25s}
+  .case:hover{border-color:var(--line-2);transform:translateY(-3px)}
+  .case-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:24px 26px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .case-title{font-family:var(--display);font-size:1.28rem;font-weight:600;letter-spacing:-.01em}
+  .case-via{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:5px}
+  .case-via a{color:var(--violet-bright)}
+  .case-via a:hover{text-decoration:underline}
+  .case-domain{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet-bright);border:1px solid rgba(124,108,246,.3);padding:5px 11px;border-radius:20px;white-space:nowrap}
+  .pdi{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  @media(max-width:760px){.pdi{grid-template-columns:1fr}}
+  .pdi>div{padding:22px 26px}
+  .pdi>div:not(:last-child){border-right:1px solid var(--line)}
+  @media(max-width:760px){.pdi>div:not(:last-child){border-right:none;border-bottom:1px solid var(--line)}}
+  .pdi .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:9px;display:flex;align-items:center;gap:7px}
+  .pdi .k i{width:5px;height:5px;border-radius:50%;background:var(--violet);font-style:normal}
+  .pdi.impact .k i{background:var(--amber)}
+  .pdi p{font-size:.93rem;color:var(--dim)}
+  .case-tags{display:flex;flex-wrap:wrap;gap:7px;padding:0 26px 22px}
+  .tag{font-family:var(--mono);font-size:10.5px;color:var(--dim);background:var(--surface);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+
+  /* ---------- capabilities ---------- */
+  .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.cap-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.cap-grid{grid-template-columns:1fr}}
+  .cap{border:1px solid var(--line);border-radius:13px;padding:20px 20px 22px;background:var(--bg-2);transition:border-color .25s}
+  .cap:hover{border-color:var(--violet)}
+  .cap h3{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--violet-bright);font-weight:500;margin-bottom:14px}
+  .cap ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+  .cap li{font-family:var(--mono);font-size:11.5px;color:var(--dim);background:var(--surface);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+
+  /* ---------- timeline ---------- */
+  .tl{position:relative;padding-left:28px}
+  .tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line)}
+  .tl-item{position:relative;padding:0 0 30px 4px}
+  .tl-item::before{content:"";position:absolute;left:-25px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--violet)}
+  .tl-item.dim::before{border-color:var(--faint)}
+  .tl-role{font-family:var(--display);font-size:1.05rem;font-weight:600}
+  .tl-meta{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:3px}
+  .tl-meta .yr{color:var(--violet-bright)}
+
+  /* ---------- contact ---------- */
+  .contact{border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,var(--surface),var(--bg-2));padding:52px 40px;text-align:center;position:relative;overflow:hidden}
+  .contact .glow2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(124,108,246,.16),transparent 65%);top:-160px;left:50%;transform:translateX(-50%)}
+  .contact h2{font-family:var(--display);font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:600;letter-spacing:-.01em;position:relative}
+  .contact p{color:var(--dim);margin:16px auto 30px;max-width:30em;position:relative}
+  .contact .cta-row{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 44px}
+  .foot-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .foot-in p{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .foot-in a{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  .foot-in a:hover{color:var(--violet-bright)}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+    .mod{opacity:1;transform:none}
+  }
+  :focus-visible{outline:2px solid var(--violet-bright);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a href="#top" class="brand">pawandeep<b>.</b>kaur</a>
+    <div class="nav-links">
+      <a href="#work">work</a>
+      <a href="#capabilities">capabilities</a>
+      <a href="#experience">experience</a>
+      <a href="#contact" class="nav-cta">get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="headline"></h1>
+      <p class="sub" id="subhead"></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">View selected work →</a>
+        <a class="btn btn-ghost" id="resumeBtn" href="#">Download résumé</a>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+
+    <div class="device-stage">
+      <div>
+        <div class="device" id="device">
+          <div class="screen">
+            <div class="shell-bar">
+              <span class="dot">● ● ●</span>
+              <span class="shell-tag">device layer</span>
+            </div>
+            <div id="modules"></div>
+          </div>
+        </div>
+        <p class="device-cap">Hardware work in <b>native Android</b> · JS-to-native <b>module bridging</b> in React Native</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <span class="sec-title">Selected work</span>
+      <span class="sec-note">problem → decision → impact</span>
+    </div>
+    <div id="cases"></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Capabilities</span>
+      <span class="sec-note">the stack I build with</span>
+    </div>
+    <div class="cap-grid" id="caps"></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <span class="sec-title">Experience</span>
+      <span class="sec-note">most recent first</span>
+    </div>
+    <div class="tl" id="timeline"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="glow2"></div>
+      <h2>Let's ship something people actually use.</h2>
+      <p id="contactLine"></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="emailBtn" href="#">Email me</a>
+        <a class="btn btn-ghost" id="liBtn" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" id="efBtn" href="#" target="_blank" rel="noopener">English C1 certificate ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <p id="footNote"></p>
+    <a id="footMail" href="#"></a>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   PORTFOLIO_DATA — edit anything here; the page renders from this object.
+   ===================================================================== */
+const PORTFOLIO_DATA = {
+  profile: {
+    name: "Pawandeep Kaur",
+    eyebrow: "Senior mobile engineer · React Native + native Android",
+    headline: [
+      { t: "React Native ", accent: false },
+      { t: "on top", accent: true },
+      { t: ". Native Android ", accent: false },
+      { t: "underneath", accent: true },
+      { t: ".", accent: false }
+    ],
+    subhead: "11+ years in mobile — 6 in React Native, 5 in native Android (Java and Kotlin). Currently building Skill India Digital, NSDC's national skilling platform. Comfortable in the parts most JS engineers hand off: native module bridging, multi-flavor CI/CD, security hardening, and the device layer — Bluetooth, NFC and beacons.",
+    email: "pawandeepkaurkalsi@gmail.com",
+    linkedin: "https://www.linkedin.com/in/pawandeep5",
+    efset: "https://cert.efset.org/en/4GdKYi",
+    resumeFile: "Pawandeep_Kaur_CV.pdf"
+  },
+  heroStats: [
+    { n: "11+", l: "years in mobile" },
+    { n: "15+", l: "apps shipped" },
+    { n: "6", l: "years react native" },
+    { n: "Play · App Store", l: "both stores" }
+  ],
+  // The device signature — the hardware layer she works at
+  modules: [
+    { name: "bluetooth-le", fed: "▸ native", w: "mid" },
+    { name: "nfc-reader", fed: "▸ native", w: "short" },
+    { name: "beacon-proximity", fed: "▸ native", w: "mid" },
+    { name: "unity-bridge", fed: "▸ native", w: "short" }
+  ],
+  cases: [
+    {
+      title: "Skill India Digital (SIDH · NSDC)",
+      via: "Trans Neuron Technologies · current",
+      domain: "Government · national scale",
+      problem: "A national skilling platform used by crores of learners needed releases QA could trust across three environments, and a security posture that would survive government compliance review.",
+      decision: "Built a multi-flavor CI/CD pipeline across Gradle variants and Xcode schemes, and implemented the security stack — biometric auth, root and jailbreak detection, JS obfuscation, CryptoJS and Node Forge encryption. Wired SonarQube and Sentry into the pipeline, contributed to the Redux → Redux Toolkit migration, and built i18next support across 5+ Indian languages.",
+      impact: "Fewer environment-related release defects, QA testing independently on real devices, roughly 45% less Redux boilerplate, and a security posture that met government compliance requirements.",
+      tags: ["React Native 0.82", "New Architecture", "TypeScript", "React 19", "Redux Toolkit", "Reanimated", "MMKV", "Expo / EAS", "Sentry", "SonarQube"]
+    },
+    {
+      title: "SBI Priority",
+      via: 'State Bank of India · via DIKONIA · <a href="https://play.google.com/store/apps/details?id=io.priority.sbi" target="_blank" rel="noopener">Play Store ↗</a>',
+      domain: "Banking · BLE beacons",
+      problem: "SBI wanted priority customers recognised and served the moment they walked into a branch, without the customer having to navigate to anything.",
+      decision: "Built the Android app around BLE beacon proximity detection, so the phone picks up in-branch beacons and surfaces the right services and notifications based on where the customer actually is.",
+      impact: "Branch services triggered by proximity rather than menu navigation — a hardware-driven experience layer on top of a conventional banking app.",
+      tags: ["Android (Java)", "Bluetooth LE", "Beacons", "Push notifications", "REST", "SQLite"]
+    },
+    {
+      title: "Affichi — print & PDF engine",
+      via: 'Affichi Manufacturing · <a href="https://play.google.com/store/apps/details?id=com.affichi" target="_blank" rel="noopener">Play Store ↗</a>',
+      domain: "Manufacturing · print",
+      problem: "Poster and document generation was manual — operators assembling print-ready files by hand for custom page sizes and margins, with no way to verify alignment before printing.",
+      decision: "Designed and built a dynamic PDF rendering and high-resolution export engine in native Android (Java): custom page sizes, a printed calibration page, and per-side margin points so a poster lands exactly where it was set. Also built WedTrend end to end — guest, vendor and admin portals with cart, calendar, invoicing and real-time booking.",
+      impact: "Removed manual document generation entirely and saved the operations team roughly 10 hours a week. WedTrend went from nothing to a live Play Store product.",
+      tags: ["Android (Java)", "PDF rendering", "React Native", "REST", "Firebase", "Multi-role auth"]
+    },
+    {
+      title: "Swiff & WorkFeed",
+      via: 'DIKONIA · <a href="https://play.google.com/store/apps/details?id=com.swiff" target="_blank" rel="noopener">Swiff ↗</a> · <a href="https://play.google.com/store/apps/details?id=com.workfeed" target="_blank" rel="noopener">WorkFeed ↗</a>',
+      domain: "Marketplace · New Zealand",
+      problem: "Two New Zealand products — a real-time services marketplace and a job-sharing app for tradies — needed to run on both platforms, but the team only knew native Android.",
+      decision: "Led the team's transition from native Android to React Native and set the shared patterns, while building Swiff's real-time search and REST layer and WorkFeed's responsive business-listing screens. Kept native Android moving in Java and Kotlin alongside the migration.",
+      impact: "A migration path instead of a rewrite — the team shipped cross-platform without abandoning the native codebase or stalling delivery.",
+      tags: ["React Native", "Android (Java)", "Kotlin", "REST", "Google Maps", "iOS"]
+    }
+  ],
+  capabilities: [
+    { h: "React Native", items: ["React Native 0.82", "New Architecture", "React 19", "TypeScript", "Reanimated", "Gesture Handler", "Screens", "Worklets", "Expo / EAS"] },
+    { h: "Native Android", items: ["Java", "Kotlin", "Native module bridging", "Gradle flavors", "SQLite", "SharedPreferences", "Play Store releases"] },
+    { h: "Device & hardware", items: ["Bluetooth / BLE", "NFC", "BLE beacons", "Unity integration", "Vision Camera", "Geolocation", "Speech & TTS", "QR / barcode"] },
+    { h: "State & data", items: ["Redux Toolkit", "Redux Saga", "Redux Thunk", "Zustand", "GraphQL / Apollo", "MMKV", "REST", "Firebase"] },
+    { h: "Security", items: ["Biometric auth", "Root / jailbreak detection", "JS obfuscation", "CryptoJS", "Node Forge", "JWT"] },
+    { h: "CI/CD & quality", items: ["Multi-flavor CI/CD", "Xcode schemes", "Sentry", "SonarQube", "Jest", "ESLint", "Husky", "Claude", "GitHub Copilot"] }
+  ],
+  timeline: [
+    { role: "Trans Neuron Technologies", meta: "Senior Software Engineer, Mobile · Skill India Digital (NSDC)", yr: "2022 — Present" },
+    { role: "TVEspañol Inc", meta: "Android Developer · independent engagement", yr: "Freelance" },
+    { role: "Affichi Manufacturing", meta: "Senior Android / React Native Developer", yr: "2019 — 2021" },
+    { role: "DIKONIA", meta: "Senior Android / React Native Developer", yr: "2017 — 2018" },
+    { role: "Bright Roots Software Solutions", meta: "Android Developer", yr: "2015 — 2017", dim: true }
+  ],
+  contactLine: "Open to senior mobile roles in India and abroad. For anything outside India I need employer-sponsored visa support — worth saying upfront. Email is the fastest way to reach me."
+};
+
+/* ===================== render ===================== */
+const D = PORTFOLIO_DATA, $ = s => document.querySelector(s);
+
+// hero
+$("#eyebrow").textContent = D.profile.eyebrow;
+$("#headline").innerHTML = D.profile.headline.map(p => p.accent ? `<span class="accent">${p.t}</span>` : p.t).join("");
+$("#subhead").textContent = D.profile.subhead;
+$("#resumeBtn").href = D.profile.resumeFile;
+$("#resumeBtn").setAttribute("download","");
+$("#heroStats").innerHTML = D.heroStats.map(s =>
+  `<div class="hstat"><div class="n" data-final="${s.n}">${s.n}</div><div class="l">${s.l}</div></div>`).join("");
+$("#modules").innerHTML = D.modules.map(m =>
+  `<div class="mod"><div class="top"><span class="name">${m.name}</span><span class="fed">${m.fed}</span></div><div class="bar ${m.w}"></div></div>`).join("");
+
+// cases
+$("#cases").innerHTML = D.cases.map(c => `
+  <article class="case reveal">
+    <div class="case-head">
+      <div>
+        <div class="case-title">${c.title}</div>
+        <div class="case-via">${c.via}</div>
+      </div>
+      <span class="case-domain">${c.domain}</span>
+    </div>
+    <div class="pdi">
+      <div><div class="k"><i></i>Problem</div><p>${c.problem}</p></div>
+      <div><div class="k"><i></i>Decision</div><p>${c.decision}</p></div>
+      <div class="impact"><div class="k"><i></i>Impact</div><p>${c.impact}</p></div>
+    </div>
+    <div class="case-tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+  </article>`).join("");
+
+// capabilities
+$("#caps").innerHTML = D.capabilities.map(g => `
+  <div class="cap reveal"><h3>${g.h}</h3><ul>${g.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+
+// timeline
+$("#timeline").innerHTML = D.timeline.map(t => `
+  <div class="tl-item reveal ${t.dim?'dim':''}">
+    <div class="tl-role">${t.role}</div>
+    <div class="tl-meta"><span class="yr">${t.yr}</span> · ${t.meta}</div>
+  </div>`).join("");
+
+// contact
+$("#contactLine").textContent = D.contactLine;
+$("#emailBtn").href = "mailto:" + D.profile.email;
+$("#liBtn").href = D.profile.linkedin;
+$("#efBtn").href = D.profile.efset;
+$("#footNote").textContent = "Ludhiana, India · open to relocation · " + new Date().getFullYear();
+$("#footMail").textContent = D.profile.email;
+$("#footMail").href = "mailto:" + D.profile.email;
+
+/* ===================== motion ===================== */
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// scroll reveals
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+},{threshold:.12, rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+// device assembly: stagger the modules into the device layer
+if(reduce){
+  document.querySelectorAll(".mod").forEach(m=>{ m.style.opacity=1; m.style.transform="none"; });
+} else {
+  const screen = document.querySelector(".screen");
+  const devIO = new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ setTimeout(()=>screen.classList.add("assemble"),150); devIO.unobserve(e.target);} });
+  },{threshold:.3});
+  devIO.observe(screen);
+}
+
+// stat count-up (numbers only)
+function countUp(el){
+  const raw = el.dataset.final;
+  const num = parseFloat(raw);
+  if(isNaN(num)){ return; }
+  const suffix = raw.replace(/[0-9.]/g,"");
+  let cur=0; const steps=32, inc=num/steps;
+  const t=setInterval(()=>{ cur+=inc; if(cur>=num){cur=num;clearInterval(t);} el.textContent=Math.round(cur)+suffix; },26);
+}
+const statIO = new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ if(!reduce) countUp(e.target); statIO.unobserve(e.target);} });
+},{threshold:.6});
+document.querySelectorAll(".hstat .n").forEach(el=>statIO.observe(el));
+</script>
+</body>
+</html>
